@@ -40,6 +40,16 @@ class ZeekrDevice extends Homey.Device {
       }
     });
 
+    // Momentary action buttons on the device page (one-tap, no flow needed).
+    const button = (cap, name, builder) => {
+      if (!this.hasCapability(cap)) return;
+      this.registerCapabilityListener(cap, async () => { await this.run(name, builder); });
+    };
+    button('zeekr_open_trunk', 'trunk_open', 'trunkOpen');
+    button('zeekr_open_windows', 'windows_open', 'windowsOpen');
+    button('zeekr_close_windows', 'windows_close', 'windowsClose');
+    button('zeekr_vent_windows', 'windows_vent', 'windowsVent');
+
     this.homey.setTimeout(() => this.poll(), 3000);
   }
 

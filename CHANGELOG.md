@@ -3,6 +3,12 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.5] - 2026-12-07
+
+### Added
+- **One-tap buttons on the device page** for opening the tailgate and opening / closing / venting
+  the windows, so you no longer need a flow for these. The existing flow actions stay available too.
+
 ## [0.1.4] - 2026-12-07
 
 ### Removed
@@ -64,3 +70,4 @@ non-commercial, community proof of concept and is not affiliated with Zeekr.
 [0.1.2]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.2
 [0.1.3]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.3
 [0.1.4]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.4
+[0.1.5]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.5

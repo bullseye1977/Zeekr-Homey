@@ -1,6 +1,6 @@
 {
   "name": "com.unofficial.zeekr",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Unofficial Homey app for Zeekr cars (cloud remote control + status), based on OpenZeekr",
   "main": "app.js",
   "private": true,
