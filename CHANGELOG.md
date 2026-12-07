@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
+non-commercial, community proof of concept and is not affiliated with Zeekr.
+
+## [0.1.1] - 2026-12-07
+
+### Fixed
+- **Sign-in works again (Zeekr login outage of 2 December 2026).** Zeekr's user-center gateway
+  started rejecting the old app identity, so logging in failed with an internal "user check" error.
+  The app now presents a current app version (1.6.0) and a real device name (`Pixel 7`) instead of
+  the old version and the emulator placeholder the gateway began blocking. Mirrors the fix in
+  OpenZeekr 0.3.1. **If your sign-in stopped working, update to this version.**
+
+## [0.1.0] - 2026-11-18
+
+### Added
+- First release — a Homey Pro (2023) app that controls and reads out a Zeekr car over the Zeekr
+  cloud, ported from [OpenZeekr](https://github.com/borconi/openzeekr) (MIT).
+- **Vehicle device:** battery %, range, charging state + charging power (kW), locked/unlocked,
+  doors/trunk/windows open, interior & exterior temperature, odometer, with automatic status
+  polling (interval configurable, default 5 min).
+- **Flow actions:** start climate (preheat/cool with temperature + duration), defrost, seat
+  heating/ventilation per seat, steering-wheel heating, start/stop charging, set charge limit,
+  battery preconditioning, windows, tailgate, lights/horn, sentry mode, refresh status.
+- **Flow triggers:** charging started/stopped, cable connected/disconnected, climate on/off,
+  range changed, status updated, command failed.
+- **Flow conditions:** is charging, cable connected, climate on, battery above/below X %,
+  range above/below X km.
+- **Settings page** for the Zeekr account and the six app keys, with a "Test login" button.
+- **`tools/extract-keys.js`** — extracts the six required keys from the official OpenZeekr
+  release APK (no root or Frida).
+
+[0.1.1]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.1
+[0.1.0]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.0
