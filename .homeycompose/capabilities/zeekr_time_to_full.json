@@ -1,0 +1,8 @@
+{
+  "type": "string",
+  "title": { "en": "Time to full", "nl": "Tijd tot vol" },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/clock.svg"
+}

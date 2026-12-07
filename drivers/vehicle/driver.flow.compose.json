@@ -224,10 +224,84 @@
           "name": "action",
           "type": "dropdown",
           "values": [
+            { "id": "open", "title": { "en": "open", "nl": "openen" } },
             { "id": "close", "title": { "en": "close", "nl": "sluiten" } },
             { "id": "vent", "title": { "en": "vent (open a little)", "nl": "ventileren (op een kier)" } }
           ]
         }
+      ]
+    },
+    {
+      "id": "roof",
+      "title": { "en": "Sunroof / sunshade", "nl": "Panoramadak / zonnescherm" },
+      "titleFormatted": { "en": "[[part]]: [[action]]", "nl": "[[part]]: [[action]]" },
+      "args": [
+        {
+          "name": "part",
+          "type": "dropdown",
+          "values": [
+            { "id": "sunroof", "title": { "en": "sunroof", "nl": "panoramadak" } },
+            { "id": "sunshade", "title": { "en": "sunshade", "nl": "zonnescherm" } }
+          ]
+        },
+        {
+          "name": "action",
+          "type": "dropdown",
+          "values": [
+            { "id": "open", "title": { "en": "open", "nl": "openen" } },
+            { "id": "close", "title": { "en": "close", "nl": "sluiten" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "front_trunk",
+      "title": { "en": "Open frunk (front trunk)", "nl": "Voorklep (frunk) openen" }
+    },
+    {
+      "id": "charge_lid",
+      "title": { "en": "Charge lid", "nl": "Laadklepje" },
+      "titleFormatted": { "en": "Charge lid: [[action]]", "nl": "Laadklepje: [[action]]" },
+      "args": [
+        {
+          "name": "action",
+          "type": "dropdown",
+          "values": [
+            { "id": "open", "title": { "en": "open", "nl": "openen" } },
+            { "id": "close", "title": { "en": "close", "nl": "sluiten" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cabin_vent",
+      "title": { "en": "Cabin ventilation on/off", "nl": "Cabineventilatie aan/uit" },
+      "titleFormatted": { "en": "Turn cabin ventilation [[state]]", "nl": "Zet cabineventilatie [[state]]" },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "values": [
+            { "id": "on", "title": { "en": "on", "nl": "aan" } },
+            { "id": "off", "title": { "en": "off", "nl": "uit" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fridge",
+      "title": { "en": "Fridge", "nl": "Koelkast" },
+      "titleFormatted": { "en": "Turn fridge [[state]] (at [[temperature]] °C when on)", "nl": "Zet koelkast [[state]] (op [[temperature]] °C bij aan)" },
+      "args": [
+        {
+          "name": "state",
+          "type": "dropdown",
+          "values": [
+            { "id": "on", "title": { "en": "on", "nl": "aan" } },
+            { "id": "off", "title": { "en": "off", "nl": "uit" } }
+          ]
+        },
+        { "name": "temperature", "type": "number", "min": -6, "max": 50, "step": 1, "placeholder": { "en": "5" } }
       ]
     },
     {

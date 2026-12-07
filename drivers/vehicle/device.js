@@ -157,6 +157,14 @@ class ZeekrDevice extends Homey.Device {
     await this.set('alarm_contact.trunk', s.trunkOpen);
     await this.set('alarm_contact.windows', s.windowsOpen);
     await this.set('zeekr_odometer', s.odometer);
+    await this.set('zeekr_plugged_in', s.pluggedIn === true);
+    // String tiles: write a dash when empty so a stale value never lingers (set() skips nulls).
+    if (this.hasCapability('zeekr_time_to_full')) {
+      await this.setCapabilityValue('zeekr_time_to_full', s.timeToFullLabel || '—').catch(this.error);
+    }
+    if (this.hasCapability('zeekr_tyres')) {
+      await this.setCapabilityValue('zeekr_tyres', s.tyres || '—').catch(this.error);
+    }
     const when = s.updateTime ? new Date(s.updateTime) : new Date();
     await this.set('zeekr_last_update', when.toLocaleString('nl-NL', { timeZone: this.homey.clock.getTimezone(), dateStyle: 'short', timeStyle: 'short' }));
 

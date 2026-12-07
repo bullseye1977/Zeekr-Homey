@@ -3,6 +3,19 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.2] - 2026-12-07
+
+### Added
+- **More controls (flow actions):** open windows (next to close/vent), open/close sunroof and
+  sunshade, open the frunk (front trunk), open/close the charge lid, cabin ventilation on/off, and
+  fridge on/off (with a target temperature). Availability depends on your model.
+- **More read-outs (device tiles):** tyre pressure, time-to-full while charging, and a dedicated
+  "charging cable connected" value.
+
+### Note
+- Some commands are model- or market-gated (the car may refuse them, or only in a certain state).
+  Tyre values are shown as reported by the car; the unit/scale may vary per model.
+
 ## [0.1.1] - 2026-12-07
 
 ### Fixed
@@ -33,3 +46,5 @@ non-commercial, community proof of concept and is not affiliated with Zeekr.
 
 [0.1.1]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.1
 [0.1.0]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.0
+
+[0.1.2]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.2

@@ -43,7 +43,19 @@ class ZeekrDriver extends Homey.Driver {
     action('charge_stop', (d) => d.run('charge_stop', 'chargeStop'));
     action('set_charge_limit', (d, a) => d.run('set_charge_limit', 'setChargeLimit', a.percent));
     action('battery_preheat', (d, a) => d.run('battery_preheat', a.state === 'on' ? 'batteryPreheatOn' : 'batteryPreheatOff'));
-    action('windows', (d, a) => d.run('windows', a.action === 'vent' ? 'windowsVent' : 'windowsClose'));
+    action('windows', (d, a) => d.run('windows', { open: 'windowsOpen', close: 'windowsClose', vent: 'windowsVent' }[a.action] || 'windowsClose'));
+    action('roof', (d, a) => {
+      const b = { sunroof: { open: 'sunroofOpen', close: 'sunroofClose' }, sunshade: { open: 'sunshadeOpen', close: 'sunshadeClose' } };
+      return d.run('roof', (b[a.part] || b.sunroof)[a.action] || 'sunroofClose');
+    });
+    action('front_trunk', (d) => d.run('front_trunk', 'frontTrunk'));
+    action('charge_lid', (d, a) => d.run('charge_lid', a.action === 'open' ? 'chargeLidOpen' : 'chargeLidClose'));
+    action('cabin_vent', (d, a) => d.run('cabin_vent', a.state === 'on' ? 'cabinVentOn' : 'cabinVentOff'));
+    action('fridge', (d, a) => {
+      if (a.state !== 'on') return d.run('fridge', 'fridgeOff');
+      const t = Number(a.temperature);
+      return d.run('fridge', 'fridgeOn', Number.isFinite(t) ? t : undefined);
+    });
     action('trunk', (d, a) => d.run('trunk', a.action === 'open' ? 'trunkOpen' : 'trunkClose'));
     action('signal', (d, a) => d.run('signal', { flash: 'flash', honk: 'honk', both: 'flashHonk' }[a.what] || 'flash'));
     action('sentry', (d, a) => d.run('sentry', a.state === 'on' ? 'sentryOn' : 'sentryOff'));

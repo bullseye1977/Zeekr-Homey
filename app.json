@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.unofficial.zeekr",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "compatibility": ">=12.4.5",
   "sdk": 3,
   "platforms": [
@@ -787,6 +787,13 @@
             "type": "dropdown",
             "values": [
               {
+                "id": "open",
+                "title": {
+                  "en": "open",
+                  "nl": "openen"
+                }
+              },
+              {
                 "id": "close",
                 "title": {
                   "en": "close",
@@ -801,6 +808,202 @@
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "roof",
+        "title": {
+          "en": "Sunroof / sunshade",
+          "nl": "Panoramadak / zonnescherm"
+        },
+        "titleFormatted": {
+          "en": "[[part]]: [[action]]",
+          "nl": "[[part]]: [[action]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "part",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "sunroof",
+                "title": {
+                  "en": "sunroof",
+                  "nl": "panoramadak"
+                }
+              },
+              {
+                "id": "sunshade",
+                "title": {
+                  "en": "sunshade",
+                  "nl": "zonnescherm"
+                }
+              }
+            ]
+          },
+          {
+            "name": "action",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "open",
+                "title": {
+                  "en": "open",
+                  "nl": "openen"
+                }
+              },
+              {
+                "id": "close",
+                "title": {
+                  "en": "close",
+                  "nl": "sluiten"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "front_trunk",
+        "title": {
+          "en": "Open frunk (front trunk)",
+          "nl": "Voorklep (frunk) openen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          }
+        ]
+      },
+      {
+        "id": "charge_lid",
+        "title": {
+          "en": "Charge lid",
+          "nl": "Laadklepje"
+        },
+        "titleFormatted": {
+          "en": "Charge lid: [[action]]",
+          "nl": "Laadklepje: [[action]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "action",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "open",
+                "title": {
+                  "en": "open",
+                  "nl": "openen"
+                }
+              },
+              {
+                "id": "close",
+                "title": {
+                  "en": "close",
+                  "nl": "sluiten"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "cabin_vent",
+        "title": {
+          "en": "Cabin ventilation on/off",
+          "nl": "Cabineventilatie aan/uit"
+        },
+        "titleFormatted": {
+          "en": "Turn cabin ventilation [[state]]",
+          "nl": "Zet cabineventilatie [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "nl": "aan"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "nl": "uit"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fridge",
+        "title": {
+          "en": "Fridge",
+          "nl": "Koelkast"
+        },
+        "titleFormatted": {
+          "en": "Turn fridge [[state]] (at [[temperature]] °C when on)",
+          "nl": "Zet koelkast [[state]] (op [[temperature]] °C bij aan)"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=vehicle"
+          },
+          {
+            "name": "state",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "nl": "aan"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "nl": "uit"
+                }
+              }
+            ]
+          },
+          {
+            "name": "temperature",
+            "type": "number",
+            "min": -6,
+            "max": 50,
+            "step": 1,
+            "placeholder": {
+              "en": "5"
+            }
           }
         ]
       },
@@ -961,7 +1164,9 @@
         "measure_battery",
         "zeekr_range",
         "ev_charging_state",
+        "zeekr_plugged_in",
         "zeekr_charge_power",
+        "zeekr_time_to_full",
         "locked",
         "zeekr_climate",
         "target_temperature",
@@ -971,6 +1176,7 @@
         "alarm_contact.trunk",
         "alarm_contact.windows",
         "zeekr_odometer",
+        "zeekr_tyres",
         "zeekr_last_update",
         "zeekr_debug"
       ],
@@ -1162,6 +1368,17 @@
       "icon": "/assets/capabilities/odometer.svg",
       "insights": true
     },
+    "zeekr_plugged_in": {
+      "type": "boolean",
+      "title": {
+        "en": "Charging cable connected",
+        "nl": "Laadkabel aangesloten"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/charge.svg"
+    },
     "zeekr_range": {
       "type": "number",
       "title": {
@@ -1177,6 +1394,28 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/range.svg",
       "insights": true
+    },
+    "zeekr_time_to_full": {
+      "type": "string",
+      "title": {
+        "en": "Time to full",
+        "nl": "Tijd tot vol"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/clock.svg"
+    },
+    "zeekr_tyres": {
+      "type": "string",
+      "title": {
+        "en": "Tyre pressure",
+        "nl": "Bandenspanning"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/odometer.svg"
     }
   }
 }

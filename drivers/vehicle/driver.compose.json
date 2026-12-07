@@ -8,7 +8,9 @@
     "measure_battery",
     "zeekr_range",
     "ev_charging_state",
+    "zeekr_plugged_in",
     "zeekr_charge_power",
+    "zeekr_time_to_full",
     "locked",
     "zeekr_climate",
     "target_temperature",
@@ -18,6 +20,7 @@
     "alarm_contact.trunk",
     "alarm_contact.windows",
     "zeekr_odometer",
+    "zeekr_tyres",
     "zeekr_last_update",
     "zeekr_debug"
   ],
