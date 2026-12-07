@@ -8,26 +8,6 @@ const { LoggedInElsewhereError, ZeekrError } = require('../../lib/zeekr/ZeekrCli
 /** Re-read the status this long after a command, so Homey shows the car's new state. */
 const REFRESH_AFTER_COMMAND_MS = [20 * 1000, 75 * 1000];
 
-/**
- * DEBUG helper: walk the raw status tree and collect every field whose key contains "temp"
- * (case-insensitive), as "path = value". Used to locate the outside-temperature field on cars
- * that report it somewhere other than climateStatus.exteriorTemp.
- */
-function findTempFields(node, path = '', out = []) {
-  if (node == null) return out;
-  if (typeof node === 'object') {
-    for (const [k, v] of Object.entries(node)) {
-      const p = path ? `${path}.${k}` : k;
-      if (v !== null && typeof v === 'object') {
-        findTempFields(v, p, out);
-      } else if (/temp/i.test(k)) {
-        out.push(`${p}=${v}`);
-      }
-    }
-  }
-  return out;
-}
-
 class ZeekrDevice extends Homey.Device {
   async onInit() {
     this.vin = this.getData().id;
@@ -35,9 +15,12 @@ class ZeekrDevice extends Homey.Device {
     this.pollTimer = null;
     this.prev = null;
 
-    // Add capabilities that were introduced after this device was paired.
+    // Add capabilities introduced after this device was paired, and drop ones that were removed.
     for (const cap of this.driver.manifest.capabilities) {
       if (!this.hasCapability(cap)) await this.addCapability(cap).catch(this.error);
+    }
+    for (const cap of this.getCapabilities()) {
+      if (!this.driver.manifest.capabilities.includes(cap)) await this.removeCapability(cap).catch(this.error);
     }
     if (this.getCapabilityValue('target_temperature') == null) {
       await this.setCapabilityValue('target_temperature', 21).catch(this.error);
@@ -102,22 +85,6 @@ class ZeekrDevice extends Homey.Device {
     }
     if (!this.getAvailable()) await this.setAvailable().catch(this.error);
     await this.unsetWarning().catch(() => {});
-
-    // ---- DEBUG (temperature diagnostics) ----
-    // Surfaces every status field whose key mentions "temp", wherever it sits in the tree, into
-    // the visible "Debug (temp)" tile on the device page (so no Docker/terminal is needed), and
-    // also logs it. Lets us see if/where the car reports the outside temperature. Remove once the
-    // exterior-temp mapping is confirmed. No GPS/VIN is included.
-    try {
-      const temps = findTempFields(raw);
-      const climate = raw && raw.additionalVehicleStatus && raw.additionalVehicleStatus.climateStatus;
-      const summary = temps.length ? temps.join(' | ') : `no temp fields (climate block: ${climate ? 'present' : 'absent'})`;
-      this.log(`[debug] ${summary}`);
-      if (this.hasCapability('zeekr_debug')) await this.setCapabilityValue('zeekr_debug', summary).catch(() => {});
-    } catch (e) {
-      this.log(`[debug] temp diagnostics failed: ${e.message}`);
-    }
-
     await this.applyStatus(parseStatus(raw));
     return true;
   }
@@ -152,7 +119,6 @@ class ZeekrDevice extends Homey.Device {
     await this.set('locked', s.locked);
     await this.set('zeekr_climate', s.climateOn);
     await this.set('measure_temperature', s.interiorTemp);
-    await this.set('measure_temperature.exterior', s.exteriorTemp);
     await this.set('alarm_contact.doors', s.anyDoorOpen);
     await this.set('alarm_contact.trunk', s.trunkOpen);
     await this.set('alarm_contact.windows', s.windowsOpen);

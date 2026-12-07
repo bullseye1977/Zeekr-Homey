@@ -3,6 +3,14 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.4] - 2026-12-07
+
+### Removed
+- The temporary "Debug (temp)" tile and the "Outside temperature" tile. The Zeekr cloud does not
+  report an outside temperature for this vehicle (the official OpenZeekr app does not show one
+  either), so the tile only ever showed "-". For temperature-based flows, use a weather app or an
+  outdoor sensor in Homey instead. Both tiles are also removed from already-paired devices on update.
+
 ## [0.1.3] - 2026-12-07
 
 ### Changed
@@ -55,3 +63,4 @@ non-commercial, community proof of concept and is not affiliated with Zeekr.
 
 [0.1.2]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.2
 [0.1.3]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.3
+[0.1.4]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.4
