@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960"><path fill="#000" d="M180 610c0-17 13-30 30-30h540c17 0 30 13 30 30v90c0 17-13 30-30 30h-30v40c0 22-18 40-40 40h-20c-22 0-40-18-40-40v-40H340v40c0 22-18 40-40 40h-20c-22 0-40-18-40-40v-40h-30c-17 0-30-13-30-30v-90zm80 30a35 35 0 1 0 0 70 35 35 0 0 0 0-70zm440 0a35 35 0 1 0 0 70 35 35 0 0 0 0-70zM250 550l55-165c9-27 34-45 62-45h226c28 0 53 18 62 45l55 165H250zm280-420-90 150h70l-30 110 110-160h-75l45-100h-30z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">
+  <!-- Original, minimalist mark for an unofficial EV-car control app. Not affiliated with, and
+       not derived from, any car manufacturer's trademark. A charging bolt over a simple car,
+       inside a rounded-square badge. Drawn as filled shapes so it works black-on-light and
+       white-on-dark. -->
+  <g fill="#000">
+    <!-- rounded-square badge frame -->
+    <path fill-rule="evenodd" d="M250 90h460a160 160 0 0 1 160 160v460a160 160 0 0 1-160 160H250A160 160 0 0 1 90 710V250A160 160 0 0 1 250 90Zm0 70a90 90 0 0 0-90 90v460a90 90 0 0 0 90 90h460a90 90 0 0 0 90-90V250a90 90 0 0 0-90-90Z"/>
+    <!-- charging bolt -->
+    <path d="M523 250 383 470h92l-28 150 150-210h-92z"/>
+    <!-- car body (simple front/3-4 silhouette): roof + lower body -->
+    <path d="M330 600c6-20 20-34 44-34h212c24 0 38 14 44 34l20 58c3 9-4 18-13 18h-18v26a26 26 0 0 1-52 0v-26H393v26a26 26 0 0 1-52 0v-26h-18c-9 0-16-9-13-18z"/>
+    <!-- headlights knockouts -->
+    <circle cx="372" cy="636" r="15" fill="#fff"/>
+    <circle cx="588" cy="636" r="15" fill="#fff"/>
+  </g>
+</svg>

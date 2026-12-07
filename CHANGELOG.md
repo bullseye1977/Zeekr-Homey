@@ -3,6 +3,12 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.3] - 2026-12-07
+
+### Changed
+- **New original app icon and device image** — a minimalist EV-car-with-charge-bolt badge. It is an
+  independent design, deliberately not based on any car manufacturer's logo or trademark.
+
 ## [0.1.2] - 2026-12-07
 
 ### Added
@@ -48,3 +54,4 @@ non-commercial, community proof of concept and is not affiliated with Zeekr.
 [0.1.0]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.0
 
 [0.1.2]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.2
+[0.1.3]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.3
