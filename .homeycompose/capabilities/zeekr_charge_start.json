@@ -1,0 +1,8 @@
+{
+  "type": "boolean",
+  "title": { "en": "Start charging", "nl": "Laden starten" },
+  "getable": false,
+  "setable": true,
+  "uiComponent": "button",
+  "icon": "/assets/capabilities/charge.svg"
+}

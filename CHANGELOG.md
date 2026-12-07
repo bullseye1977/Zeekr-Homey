@@ -3,6 +3,12 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.6] - 2026-12-07
+
+### Added
+- **More one-tap device buttons:** open frunk, open/close charge lid, start/stop charging, and
+  flash lights. (Flow actions for these remain available too.)
+
 ## [0.1.5] - 2026-12-07
 
 ### Added
@@ -71,3 +77,4 @@ non-commercial, community proof of concept and is not affiliated with Zeekr.
 [0.1.3]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.3
 [0.1.4]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.4
 [0.1.5]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.5
+[0.1.6]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.6

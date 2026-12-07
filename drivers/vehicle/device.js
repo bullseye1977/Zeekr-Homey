@@ -46,9 +46,15 @@ class ZeekrDevice extends Homey.Device {
       this.registerCapabilityListener(cap, async () => { await this.run(name, builder); });
     };
     button('zeekr_open_trunk', 'trunk_open', 'trunkOpen');
+    button('zeekr_open_frunk', 'front_trunk', 'frontTrunk');
     button('zeekr_open_windows', 'windows_open', 'windowsOpen');
     button('zeekr_close_windows', 'windows_close', 'windowsClose');
     button('zeekr_vent_windows', 'windows_vent', 'windowsVent');
+    button('zeekr_open_charge_lid', 'charge_lid_open', 'chargeLidOpen');
+    button('zeekr_close_charge_lid', 'charge_lid_close', 'chargeLidClose');
+    button('zeekr_charge_start', 'charge_start', 'chargeStart');
+    button('zeekr_charge_stop', 'charge_stop', 'chargeStop');
+    button('zeekr_flash', 'flash', 'flash');
 
     this.homey.setTimeout(() => this.poll(), 3000);
   }

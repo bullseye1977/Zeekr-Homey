@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.unofficial.zeekr",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "compatibility": ">=12.4.5",
   "sdk": 3,
   "platforms": [
@@ -1169,9 +1169,15 @@
         "zeekr_time_to_full",
         "locked",
         "zeekr_open_trunk",
+        "zeekr_open_frunk",
         "zeekr_open_windows",
         "zeekr_close_windows",
         "zeekr_vent_windows",
+        "zeekr_open_charge_lid",
+        "zeekr_close_charge_lid",
+        "zeekr_charge_start",
+        "zeekr_charge_stop",
+        "zeekr_flash",
         "zeekr_climate",
         "target_temperature",
         "measure_temperature",
@@ -1305,6 +1311,28 @@
       "icon": "/assets/capabilities/charge.svg",
       "insights": true
     },
+    "zeekr_charge_start": {
+      "type": "boolean",
+      "title": {
+        "en": "Start charging",
+        "nl": "Laden starten"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/charge.svg"
+    },
+    "zeekr_charge_stop": {
+      "type": "boolean",
+      "title": {
+        "en": "Stop charging",
+        "nl": "Laden stoppen"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/charge.svg"
+    },
     "zeekr_climate": {
       "type": "boolean",
       "title": {
@@ -1326,6 +1354,17 @@
         "nl": "Klimaat uit"
       }
     },
+    "zeekr_close_charge_lid": {
+      "type": "boolean",
+      "title": {
+        "en": "Close charge lid",
+        "nl": "Laadklepje sluiten"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/charge.svg"
+    },
     "zeekr_close_windows": {
       "type": "boolean",
       "title": {
@@ -1336,6 +1375,17 @@
       "setable": true,
       "uiComponent": "button",
       "icon": "/assets/capabilities/window.svg"
+    },
+    "zeekr_flash": {
+      "type": "boolean",
+      "title": {
+        "en": "Flash lights",
+        "nl": "Lichten knipperen"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/signal.svg"
     },
     "zeekr_last_update": {
       "type": "string",
@@ -1363,6 +1413,28 @@
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/odometer.svg",
       "insights": true
+    },
+    "zeekr_open_charge_lid": {
+      "type": "boolean",
+      "title": {
+        "en": "Open charge lid",
+        "nl": "Laadklepje openen"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/charge.svg"
+    },
+    "zeekr_open_frunk": {
+      "type": "boolean",
+      "title": {
+        "en": "Open frunk",
+        "nl": "Voorklep openen"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/trunk.svg"
     },
     "zeekr_open_trunk": {
       "type": "boolean",
