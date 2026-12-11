@@ -3,6 +3,13 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.7] - 2026-12-11
+
+### Added
+- **Adaptive polling.** While the car is in use (driving or charging) the app now refreshes every
+  1 minute, and falls back to the configured interval (default 5 min) when parked. Keeps Homey and
+  an ABRP live-data link fresh during a trip without constant polling while parked.
+
 ## [0.1.6] - 2026-12-07
 
 ### Added
@@ -78,3 +85,4 @@ non-commercial, community proof of concept and is not affiliated with Zeekr.
 [0.1.4]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.4
 [0.1.5]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.5
 [0.1.6]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.6
+[0.1.7]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.7

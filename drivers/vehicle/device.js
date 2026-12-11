@@ -67,7 +67,10 @@ class ZeekrDevice extends Homey.Device {
 
   schedulePoll() {
     if (this.pollTimer) this.homey.clearTimeout(this.pollTimer);
-    const minutes = Math.max(1, Number(this.getSetting('poll_interval')) || 5);
+    const base = Math.max(1, Number(this.getSetting('poll_interval')) || 5);
+    // Adaptive: poll fast (1 min) while the car is in use (driving or charging), so Homey/ABRP stay
+    // fresh during a trip; fall back to the configured interval when parked.
+    const minutes = this.inUse ? Math.min(1, base) : base;
     this.pollTimer = this.homey.setTimeout(() => this.poll(), minutes * 60 * 1000);
   }
 
@@ -127,6 +130,12 @@ class ZeekrDevice extends Homey.Device {
     let evState = 'plugged_out';
     if (s.charging) evState = 'plugged_in_charging';
     else if (s.pluggedIn) evState = 'plugged_in';
+
+    // "In use" = charging, or the odometer went up since the last poll, or a non-zero speed.
+    // Drives the adaptive poll interval (see schedulePoll).
+    const moved = this.prevOdo != null && s.odometer != null && s.odometer > this.prevOdo;
+    if (s.odometer != null) this.prevOdo = s.odometer;
+    this.inUse = s.charging === true || moved || (s.speed != null && s.speed > 0);
 
     await this.set('measure_battery', s.soc != null ? Math.max(0, Math.min(100, s.soc)) : null);
     await this.set('zeekr_range', s.range);
