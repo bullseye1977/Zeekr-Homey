@@ -1186,7 +1186,8 @@
         "alarm_contact.windows",
         "zeekr_odometer",
         "zeekr_tyres",
-        "zeekr_last_update"
+        "zeekr_last_update",
+        "zeekr_debug"
       ],
       "capabilitiesOptions": {
         "measure_battery": {
@@ -1375,6 +1376,17 @@
       "setable": true,
       "uiComponent": "button",
       "icon": "/assets/capabilities/window.svg"
+    },
+    "zeekr_debug": {
+      "type": "string",
+      "title": {
+        "en": "Debug (pos)",
+        "nl": "Debug (pos)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/clock.svg"
     },
     "zeekr_flash": {
       "type": "boolean",

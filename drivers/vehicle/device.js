@@ -104,6 +104,20 @@ class ZeekrDevice extends Homey.Device {
     }
     if (!this.getAvailable()) await this.setAvailable().catch(this.error);
     await this.unsetWarning().catch(() => {});
+
+    // ---- DEBUG (position diagnostics) ----
+    // Dumps the raw status shape so we can see where the car's GPS position lives. Temporary.
+    try {
+      const b = raw && raw.basicVehicleStatus;
+      const add = raw && raw.additionalVehicleStatus;
+      const pos = (b && b.position) || (raw && raw.position) || (add && add.position);
+      const dbg = `keys=[${raw ? Object.keys(raw).join(',') : '-'}]`
+        + ` basicKeys=[${b ? Object.keys(b).join(',') : '-'}]`
+        + ` pos=${pos ? JSON.stringify(pos) : 'none'}`;
+      this.log('[debug] ' + dbg);
+      if (this.hasCapability('zeekr_debug')) await this.setCapabilityValue('zeekr_debug', dbg.slice(0, 500)).catch(() => {});
+    } catch (e) { /* ignore */ }
+
     await this.applyStatus(parseStatus(raw));
     return true;
   }

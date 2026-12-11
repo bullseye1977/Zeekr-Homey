@@ -1,0 +1,8 @@
+{
+  "type": "string",
+  "title": { "en": "Debug (pos)", "nl": "Debug (pos)" },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/clock.svg"
+}
