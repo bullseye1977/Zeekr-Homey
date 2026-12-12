@@ -105,16 +105,6 @@ class ZeekrDevice extends Homey.Device {
     if (!this.getAvailable()) await this.setAvailable().catch(this.error);
     await this.unsetWarning().catch(() => {});
 
-    // ---- DEBUG (climate block: does the car report an outside temperature?) — temporary ----
-    try {
-      const clim = raw && raw.additionalVehicleStatus && raw.additionalVehicleStatus.climateStatus;
-      const dbg = `exteriorTemp=${clim ? JSON.stringify(clim.exteriorTemp) : '?'}`
-        + ` interiorTemp=${clim ? JSON.stringify(clim.interiorTemp) : '?'}`
-        + ` | keys=[${clim ? Object.keys(clim).join(',') : '-'}]`;
-      this.log('[debug] ' + dbg);
-      if (this.hasCapability('zeekr_debug')) await this.setCapabilityValue('zeekr_debug', dbg.slice(0, 500)).catch(() => {});
-    } catch (e) { /* ignore */ }
-
     await this.applyStatus(parseStatus(raw));
     return true;
   }

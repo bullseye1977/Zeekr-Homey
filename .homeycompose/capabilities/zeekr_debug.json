@@ -1,8 +1,0 @@
-{
-  "type": "string",
-  "title": { "en": "Debug (climate)", "nl": "Debug (klimaat)" },
-  "getable": true,
-  "setable": false,
-  "uiComponent": "sensor",
-  "icon": "/assets/capabilities/clock.svg"
-}

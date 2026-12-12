@@ -3,6 +3,13 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.12] - 2026-12-12
+
+### Removed
+- Temporary climate-block diagnostic capability (`zeekr_debug`) and its code. It confirmed the
+  car's cloud carries an `exteriorTemp` field but always leaves it empty (while `interiorTemp`
+  is populated), so no outside-temperature capability is added — the car does not report it.
+
 ## [0.1.11] - 2026-12-12
 
 ### Changed
