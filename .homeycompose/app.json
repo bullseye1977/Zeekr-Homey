@@ -1,6 +1,6 @@
 {
   "id": "com.unofficial.zeekr",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "compatibility": ">=12.4.5",
   "sdk": 3,
   "platforms": ["local"],

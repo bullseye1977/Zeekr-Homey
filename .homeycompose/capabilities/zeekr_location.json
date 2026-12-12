@@ -1,0 +1,8 @@
+{
+  "type": "string",
+  "title": { "en": "Location", "nl": "Locatie" },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/capabilities/range.svg"
+}

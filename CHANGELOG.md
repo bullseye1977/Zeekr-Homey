@@ -86,3 +86,4 @@ non-commercial, community proof of concept and is not affiliated with Zeekr.
 [0.1.5]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.5
 [0.1.6]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.6
 [0.1.7]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.7
+[0.1.9]: https://github.com/bullseye1977/Zeekr-Homey/releases/tag/v0.1.9

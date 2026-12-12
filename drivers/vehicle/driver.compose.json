@@ -39,8 +39,8 @@
     "alarm_contact.windows",
     "zeekr_odometer",
     "zeekr_tyres",
-    "zeekr_last_update",
-    "zeekr_debug"
+    "zeekr_location",
+    "zeekr_last_update"
   ],
   "capabilitiesOptions": {
     "measure_battery": {
