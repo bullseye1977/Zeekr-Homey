@@ -3,6 +3,18 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.11] - 2026-12-12
+
+### Changed
+- Temporary climate-block diagnostic reordered so the outside-temperature value is shown first
+  (previously the field-name list filled the debug readout and hid the actual value). Used to
+  confirm whether the car's cloud reports an exterior temperature.
+
+### Added (0.1.9)
+- **Location capability (`zeekr_location`).** The car's GPS position ("lat,lon") is now exposed as a
+  device value and as a token on the `status_updated` trigger, so an ABRP live-data link keeps its
+  position while driving.
+
 ## [0.1.7] - 2026-12-11
 
 ### Added
