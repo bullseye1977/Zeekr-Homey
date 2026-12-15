@@ -47,17 +47,65 @@ homey app install
 
 ## Get your own keys
 
-No Zeekr secrets are shipped. Extract the six keys from **your own** OpenZeekr APK (no root or Frida):
+This app ships **no** Zeekr secrets. You extract the six keys yourself from **your own** copy of the
+OpenZeekr APK. No root, no Frida, no jailbreak — just Node.js reading the file. Nothing is sent
+anywhere; the extraction runs entirely on your computer.
+
+The six keys are: `hmac_access_key`, `hmac_secret_key`, `password_public_key`, `prod_secret`,
+`vin_key`, `vin_iv`.
+
+### Step 1 — Download the OpenZeekr APK
+
+Get the latest release `.apk` from the official project:
+**https://github.com/borconi/openzeekr/releases**
+
+(This is the same app you install on your phone; the keys are baked into it.) Save the `.apk`
+somewhere you can find it, e.g. your Downloads folder.
+
+### Step 2 — Check that Node.js is installed
+
+You already have this if you installed the Homey CLI. Verify:
 
 ```bash
-node tools/extract-keys.js path/to/openzeekr-x.y.z.apk zeekr-keys.json
+node --version
 ```
 
-It writes `zeekr-keys.json`. Open it, copy the contents, and paste it into the app settings (below).
-Keep this file private and delete it afterwards — never commit it.
+If that prints a version (18 or higher), you're good. If not, install Node.js from
+https://nodejs.org first.
 
-> The APK contains two RSA public keys. If login later fails at the password step (code `4002`), use
-> the `zeekr-keys-alt1.json` the tool also writes.
+### Step 3 — Run the extraction tool
+
+From inside this project folder (`zeekr-homey`), point the tool at the APK you downloaded:
+
+```bash
+node tools/extract-keys.js ~/Downloads/openzeekr-x.y.z.apk zeekr-keys.json
+```
+
+Replace `~/Downloads/openzeekr-x.y.z.apk` with the real path and filename of your APK, and
+`zeekr-keys.json` is the file the keys get written to (you can name it anything).
+
+For security the key values are **written to the file only** — they are not printed to your screen.
+If you want to see them to double-check, add `--print` at the end.
+
+### Step 4 — What you get
+
+The tool writes **`zeekr-keys.json`** containing all six keys. You'll paste its contents into the
+Homey app settings in the next section.
+
+> **If login fails at the password step (error code `4002`):** the APK contains two RSA password
+> keys, and your account may use the other one. The tool also writes **`zeekr-keys-alt1.json`** —
+> paste that one instead and try **Test login** again.
+
+### How it works (optional, for the curious)
+
+- Inside the APK sits `lib/<abi>/libozsecrets.so`. Each key is returned by one tiny native function
+  (e.g. `…NativeSecrets_nProdSecret`). The tool reads the ELF symbol table and decodes the single CPU
+  instruction that loads the string's address (arm64 `ADRP`+`ADD` / `ADR`, x86-64 `LEA`).
+- The RSA password key is a plain string inside `classes*.dex`; the tool picks the string that
+  parses as a valid RSA public key.
+
+> ⚠️ Keep `zeekr-keys.json` (and the APK) **private**. They are personal secrets, already listed in
+> `.gitignore` so they are never committed. Delete the JSON once you've pasted it into Homey.
 
 ## Configure and add the car
 
