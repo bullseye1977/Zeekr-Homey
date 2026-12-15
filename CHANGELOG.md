@@ -3,6 +3,17 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.13] - 2026-12-15
+
+### Fixed
+- **Climate temperature from a flow was ignored** (issue #1). A decimal temperature entered in a
+  locale that uses a comma (e.g. `21,5`) arrived as a string and was parsed as `NaN`, so the action
+  silently fell back to the last-used temperature. Flow numbers are now parsed locale-tolerantly
+  (comma or dot), and the configured value is only replaced by a fallback when it is genuinely
+  absent.
+- **"Set temperature" now sticks.** Setting the target temperature from a flow while climate is off
+  now stores the value, so the next climate start uses it (previously it could keep the old value).
+
 ## [0.1.12] - 2026-12-12
 
 ### Removed

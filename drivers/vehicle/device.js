@@ -8,6 +8,18 @@ const { LoggedInElsewhereError, ZeekrError } = require('../../lib/zeekr/ZeekrCli
 /** Re-read the status this long after a command, so Homey shows the car's new state. */
 const REFRESH_AFTER_COMMAND_MS = [20 * 1000, 75 * 1000];
 
+/**
+ * Parse a flow/capability number tolerantly. A Homey `number` argument can arrive as a
+ * locale-formatted string ("21,5"), which plain Number() turns into NaN — that previously made
+ * the climate action silently fall back to the last-used temperature. Returns null when there is
+ * genuinely no value, so callers can tell "absent" apart from a real 0.
+ */
+function toNum(v) {
+  if (v == null || v === '') return null;
+  const n = typeof v === 'number' ? v : parseFloat(String(v).replace(',', '.').trim());
+  return Number.isFinite(n) ? n : null;
+}
+
 class ZeekrDevice extends Homey.Device {
   async onInit() {
     this.vin = this.getData().id;
@@ -34,9 +46,13 @@ class ZeekrDevice extends Homey.Device {
       else await this.climateOff();
     });
     this.registerCapabilityListener('target_temperature', async (value) => {
-      // Only re-send when climate is running; otherwise the value is just remembered for the next start.
+      const t = toNum(value);
+      if (t == null) return;
+      // Remember the value so the next climate start uses it, even when climate is off now.
+      await this.setCapabilityValue('target_temperature', t).catch(this.error);
+      // Re-send to the car only when climate is already running.
       if (this.getCapabilityValue('zeekr_climate')) {
-        await this.climateOn(value, this.getSetting('climate_duration') || 15);
+        await this.climateOn(t, this.getSetting('climate_duration') || 15);
       }
     });
 
@@ -214,8 +230,11 @@ class ZeekrDevice extends Homey.Device {
   }
 
   async climateOn(temperature, duration) {
-    const t = Number(temperature) || this.getCapabilityValue('target_temperature') || 21;
-    const d = Number(duration) || this.getSetting('climate_duration') || 15;
+    // Use the value from the flow when one was given; only fall back when it is truly absent.
+    const t = toNum(temperature) != null ? toNum(temperature)
+      : (this.getCapabilityValue('target_temperature') || 21);
+    const d = toNum(duration) != null ? toNum(duration)
+      : (this.getSetting('climate_duration') || 15);
     await this.run('climate_on', 'climateOn', t, d);
     await this.set('target_temperature', Math.round(t * 2) / 2);
     await this.set('zeekr_climate', true);
