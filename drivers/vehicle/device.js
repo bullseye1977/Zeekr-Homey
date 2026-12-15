@@ -45,6 +45,10 @@ class ZeekrDevice extends Homey.Device {
       if (value) await this.climateOn(this.getCapabilityValue('target_temperature') || 21, this.getSetting('climate_duration') || 15);
       else await this.climateOff();
     });
+    this.registerCapabilityListener('thermostat_mode', async (value) => {
+      if (value === 'off') await this.climateOff();
+      else await this.climateOn(this.getCapabilityValue('target_temperature') || 21, this.getSetting('climate_duration') || 15);
+    });
     this.registerCapabilityListener('target_temperature', async (value) => {
       const t = toNum(value);
       if (t == null) return;
@@ -161,6 +165,7 @@ class ZeekrDevice extends Homey.Device {
     await this.set('locked', s.locked);
     await this.set('zeekr_climate', s.climateOn);
     await this.set('measure_temperature', s.interiorTemp);
+    if (s.climateOn != null) await this.updateThermostatMode(s.climateOn, s.interiorTemp);
     await this.set('alarm_contact.doors', s.anyDoorOpen);
     await this.set('alarm_contact.trunk', s.trunkOpen);
     await this.set('alarm_contact.windows', s.windowsOpen);
@@ -238,13 +243,33 @@ class ZeekrDevice extends Homey.Device {
     await this.run('climate_on', 'climateOn', t, d);
     await this.set('target_temperature', Math.round(t * 2) / 2);
     await this.set('zeekr_climate', true);
+    await this.updateThermostatMode(true);
     return true;
   }
 
   async climateOff() {
     await this.run('climate_off', 'climateOff');
     await this.set('zeekr_climate', false);
+    await this.updateThermostatMode(false);
     return true;
+  }
+
+  /**
+   * Drive the thermostat dial's colour: heating = warm (orange/red), cooling = blue, off = grey.
+   * The car only reports climate on/off, so we infer heat vs cool from target vs cabin temperature.
+   * @param {boolean} climateOn
+   * @param {number} [interiorTemp] current cabin temperature; falls back to the capability value
+   */
+  async updateThermostatMode(climateOn, interiorTemp) {
+    if (!this.hasCapability('thermostat_mode')) return;
+    let mode = 'off';
+    if (climateOn) {
+      const target = this.getCapabilityValue('target_temperature');
+      const cabin = interiorTemp != null ? interiorTemp : this.getCapabilityValue('measure_temperature');
+      // Default to heat (preheating is the common case) when we can't compare.
+      mode = (target != null && cabin != null && target < cabin) ? 'cool' : 'heat';
+    }
+    await this.set('thermostat_mode', mode);
   }
 
   // ---------------------------------------------------------------- lifecycle

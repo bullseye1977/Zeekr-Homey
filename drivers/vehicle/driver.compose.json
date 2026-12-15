@@ -32,6 +32,7 @@
     "zeekr_charge_stop",
     "zeekr_flash",
     "zeekr_climate",
+    "thermostat_mode",
     "target_temperature",
     "measure_temperature",
     "alarm_contact.doors",
@@ -51,6 +52,17 @@
     },
     "ev_charging_state": {
       "setable": false
+    },
+    "thermostat_mode": {
+      "title": {
+        "en": "Climate mode",
+        "nl": "Klimaatstand"
+      },
+      "values": [
+        { "id": "off", "title": { "en": "Off", "nl": "Uit" } },
+        { "id": "heat", "title": { "en": "Heating", "nl": "Verwarmen" } },
+        { "id": "cool", "title": { "en": "Cooling", "nl": "Koelen" } }
+      ]
     },
     "target_temperature": {
       "title": {

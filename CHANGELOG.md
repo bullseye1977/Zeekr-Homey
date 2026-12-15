@@ -3,6 +3,14 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.14] - 2026-12-15
+
+### Added
+- **Coloured climate dial.** Added a `thermostat_mode` capability so the temperature dial shows the
+  climate state at a glance: warm (orange/red) while heating, blue while cooling, grey when off.
+  Heating vs cooling is inferred from the target versus the cabin temperature. The mode is also
+  tappable (Off / Heating / Cooling) to control the car's climate directly from the dial.
+
 ## [0.1.13] - 2026-12-15
 
 ### Fixed
