@@ -3,6 +3,13 @@
 All notable changes to the unofficial Zeekr app for Homey are recorded here. This is a
 non-commercial, community proof of concept and is not affiliated with Zeekr.
 
+## [0.1.15] - 2026-12-15
+
+### Changed
+- Use the standard thermostat modes for `thermostat_mode` (instead of a restricted Off/Heat/Cool
+  list), so Homey is more likely to render the native thermostat dial with its heating/cooling
+  colour rather than a plain selector.
+
 ## [0.1.14] - 2026-12-15
 
 ### Added

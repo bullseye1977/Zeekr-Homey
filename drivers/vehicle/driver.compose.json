@@ -57,12 +57,7 @@
       "title": {
         "en": "Climate mode",
         "nl": "Klimaatstand"
-      },
-      "values": [
-        { "id": "off", "title": { "en": "Off", "nl": "Uit" } },
-        { "id": "heat", "title": { "en": "Heating", "nl": "Verwarmen" } },
-        { "id": "cool", "title": { "en": "Cooling", "nl": "Koelen" } }
-      ]
+      }
     },
     "target_temperature": {
       "title": {
